@@ -1,0 +1,113 @@
+// ============================================================
+// NFS MOST WANTED — GAME DATA
+// ============================================================
+
+const NFS_CARS = [
+  // ---- B CLASS ----
+  { id:'cobalt',   name:'Chevrolet Cobalt SS',       class:'B', shape:'hatch',   hp:205,  torque:200, weight:1338, drive:'FWD', top:230, accel:6.2, price:18000,  color:'#2255dd', gears:5, unlock:true,  desc:'Street tuner starter. Solid B-class backbone.' },
+  { id:'eclipse',  name:'Mitsubishi Eclipse GS',      class:'B', shape:'sports',  hp:210,  torque:220, weight:1300, drive:'FWD', top:235, accel:6.0, price:20000,  color:'#cc2200', gears:5, unlock:true,  desc:'Balanced FWD tuner. Great for beginners.' },
+  { id:'rx8',      name:'Mazda RX-8',                 class:'B', shape:'sports',  hp:238,  torque:216, weight:1310, drive:'RWD', top:240, accel:5.9, price:22000,  color:'#991111', gears:6, unlock:true,  desc:'High-revving rotary. Lightweight handler.' },
+  { id:'neon',     name:'Dodge Neon SRT-4',           class:'B', shape:'hatch',   hp:230,  torque:285, weight:1282, drive:'FWD', top:225, accel:6.1, price:19500,  color:'#ff7700', gears:5, unlock:true,  desc:'Turbocharged front-driver. Punches above its weight.' },
+  { id:'golf',     name:'Volkswagen Golf GTI',        class:'B', shape:'hatch',   hp:200,  torque:265, weight:1360, drive:'FWD', top:235, accel:6.4, price:21000,  color:'#222233', gears:6, unlock:true,  desc:'Hot hatch classic. Practical everyday racer.' },
+  // ---- A CLASS ----
+  { id:'350z',     name:'Nissan 350Z',                class:'A', shape:'sports',  hp:306,  torque:363, weight:1476, drive:'RWD', top:260, accel:5.2, price:35000,  color:'#ff6600', gears:6, unlock:false, desc:'Pure sports car. RWD balance at its finest.' },
+  { id:'supra',    name:'Toyota Supra A80',           class:'A', shape:'sports',  hp:320,  torque:440, weight:1510, drive:'RWD', top:270, accel:5.1, price:36000,  color:'#ff8800', gears:6, unlock:false, desc:'Legendary 2JZ. Tuning potential is limitless.' },
+  { id:'gto',      name:'Pontiac GTO',                class:'A', shape:'muscle',  hp:400,  torque:542, weight:1725, drive:'RWD', top:265, accel:4.9, price:37000,  color:'#880000', gears:6, unlock:false, desc:'American V8 muscle. Raw power and aggression.' },
+  { id:'mustanggt',name:'Ford Mustang GT',            class:'A', shape:'muscle',  hp:300,  torque:407, weight:1640, drive:'RWD', top:255, accel:5.3, price:32000,  color:'#aa0000', gears:5, unlock:false, desc:'Classic pony car. Crowd favourite.' },
+  { id:'evoviii',  name:'Mitsubishi Lancer Evo VIII', class:'A', shape:'sedan',   hp:271,  torque:373, weight:1400, drive:'AWD', top:260, accel:4.8, price:34000,  color:'#eeeeee', gears:6, unlock:false, desc:"AWD rally legend. Corners like it's on rails." },
+  { id:'wrxsti',   name:'Subaru Impreza WRX STI',    class:'A', shape:'sedan',   hp:300,  torque:407, weight:1495, drive:'AWD', top:260, accel:5.0, price:35000,  color:'#1133cc', gears:6, unlock:false, desc:'Symmetrical AWD. Bred on rally stages.' },
+  { id:'ctsv',     name:'Cadillac CTS-V',             class:'A', shape:'sedan',   hp:400,  torque:542, weight:1860, drive:'RWD', top:270, accel:4.5, price:52000,  color:'#111111', gears:6, unlock:false, desc:'American luxury muscle. V8 brutality with style.' },
+  // ---- S CLASS ----
+  { id:'corvette', name:'Chevrolet Corvette C6',      class:'S', shape:'supercar',hp:400,  torque:542, weight:1446, drive:'RWD', top:295, accel:4.2, price:50000,  color:'#cc0000', gears:6, unlock:false, desc:'American supercar. V8 thunder with track capability.' },
+  { id:'viper',    name:'Dodge Viper SRT10',          class:'S', shape:'supercar',hp:500,  torque:712, weight:1547, drive:'RWD', top:305, accel:3.9, price:82000,  color:'#880000', gears:6, unlock:false, desc:'8.3L V10 monster. Raw and unfiltered speed.' },
+  { id:'fordgt',   name:'Ford GT',                   class:'S', shape:'supercar',hp:550,  torque:678, weight:1385, drive:'RWD', top:330, accel:3.5, price:150000, color:'#dddddd', gears:6, unlock:false, desc:'Le Mans heritage. Mid-engine perfection.' },
+  { id:'gallardo', name:'Lamborghini Gallardo',       class:'S', shape:'supercar',hp:500,  torque:510, weight:1430, drive:'AWD', top:309, accel:3.8, price:168000, color:'#ff8800', gears:6, unlock:false, desc:'Italian thoroughbred. All-weather supercar.' },
+  { id:'slr',      name:'Mercedes-Benz SLR McLaren',  class:'S', shape:'gt',      hp:626,  torque:780, weight:1768, drive:'RWD', top:334, accel:3.6, price:455000, color:'#888888', gears:5, unlock:false, desc:'Supercar and GT. Brutally fast grand tourer.' },
+  { id:'cayman',   name:'Porsche Cayman S',           class:'S', shape:'sports',  hp:295,  torque:340, weight:1350, drive:'RWD', top:275, accel:4.7, price:68000,  color:'#cc8800', gears:6, unlock:false, desc:'Mid-engine Porsche. Scalpel-sharp handling.' },
+  { id:'911',      name:'Porsche 911 Carrera S',      class:'S', shape:'sports',  hp:355,  torque:400, weight:1395, drive:'RWD', top:289, accel:4.3, price:97000,  color:'#eeeeee', gears:6, unlock:false, desc:'Iconic rear-engine layout. Precision incarnate.' },
+  { id:'db9',      name:'Aston Martin DB9',           class:'S', shape:'gt',      hp:450,  torque:570, weight:1710, drive:'RWD', top:299, accel:4.1, price:168000, color:'#112244', gears:6, unlock:false, desc:'British elegance meets supercar performance.' },
+  { id:'911gt2',   name:'Porsche 911 GT2',            class:'S', shape:'sports',  hp:483,  torque:620, weight:1440, drive:'RWD', top:319, accel:3.7, price:200000, color:'#999999', gears:6, unlock:false, desc:'Turbo 911. Barely street legal.' },
+  { id:'m3gtr',    name:'BMW M3 GTR (Race)',          class:'S', shape:'sedan',   hp:444,  torque:440, weight:1385, drive:'RWD', top:305, accel:3.9, price:0,      color:'#0022aa', gears:6, unlock:false, desc:"RAZOR'S CAR. The most wanted machine. P60B40 V8." },
+];
+
+const BLACKLIST = [
+  { num:15, name:'Sonny',     realName:'Clarence Callahan',    car:'cobalt',   bounty:10000,   desc:'Washed-up street racer. Thinks he owns the streets.',    reward:'Chevrolet Cobalt SS' },
+  { num:14, name:'Taz',       realName:'Travis Bell',          car:'golf',     bounty:25000,   desc:'Aggressive import tuner with an attitude problem.',       reward:'VW Golf GTI' },
+  { num:13, name:'Vic',       realName:'Victor Vasquez',       car:'eclipse',  bounty:40000,   desc:'Eclipse runner. Slippery on tight circuits.',             reward:'Mitsubishi Eclipse' },
+  { num:12, name:'Big Lou',   realName:'Louis Rizzo',          car:'neon',     bounty:60000,   desc:'Heavyweight with a surprisingly quick SRT-4.',            reward:'Dodge Neon SRT-4' },
+  { num:11, name:'Baron',     realName:'Karl Smit',            car:'rx8',      bounty:85000,   desc:'Euro-style drifter. Loves technical corners.',            reward:'Mazda RX-8' },
+  { num:10, name:'Earl',      realName:'Earl White',           car:'350z',     bounty:115000,  desc:'Z-car devotee. Smooth on open straights.',                reward:'Nissan 350Z' },
+  { num:9,  name:'Jewels',    realName:'Julie Jackson',        car:'mustanggt',bounty:150000,  desc:'Muscle queen. Runs a classic Mustang GT.',                reward:'Ford Mustang GT' },
+  { num:8,  name:'Izzy',      realName:'Isabella Diaz',        car:'wrxsti',   bounty:195000,  desc:'Rally background. AWD precision driver.',                 reward:'Subaru WRX STI' },
+  { num:7,  name:'Kaze',      realName:'Kazuki Yamamoto',      car:'supra',    bounty:250000,  desc:'JDM legend. The Supra in his hands is terrifying.',       reward:'Toyota Supra' },
+  { num:6,  name:'Ming',      realName:'Ming Tsun',            car:'evoviii',  bounty:315000,  desc:'Technical masterclass. Evo VIII at full potential.',      reward:'Mitsubishi Evo VIII' },
+  { num:5,  name:'Webster',   realName:'Ronnie Webster',       car:'corvette', bounty:390000,  desc:'American power. Corvette on open circuits is brutal.',    reward:'Chevrolet Corvette C6' },
+  { num:4,  name:'Toru Sato', realName:'Toru Sato',            car:'viper',    bounty:480000,  desc:'Pro-level racer. Viper SRT10 in expert hands.',           reward:'Dodge Viper SRT10' },
+  { num:3,  name:'Bull',      realName:'Buford Nathaniel',     car:'gallardo', bounty:600000,  desc:'Italian machine. Gallardo AWD is near-unbeatable.',       reward:'Lamborghini Gallardo' },
+  { num:2,  name:'Ronnie',    realName:'Ronnie Nguyen',        car:'fordgt',   bounty:750000,  desc:'Almost at the top. Ford GT at top speed is terrifying.',  reward:'Ford GT' },
+  { num:1,  name:'Razor',     realName:'Clarence Callahan Jr.',car:'m3gtr',    bounty:1000000, desc:'#1. He stole your M3. Take it back. End this.',           reward:'BMW M3 GTR' },
+];
+
+const PARTS = [
+  { id:'engine',       name:'Engine',       icon:'🔧', desc:'Increases peak HP and torque.',       stages:[{name:'Stage 1',price:3500, bonus:'hp',  mult:1.08},{name:'Stage 2',price:7500, bonus:'hp',  mult:1.18},{name:'Stage 3',price:14000,bonus:'hp',  mult:1.30}] },
+  { id:'turbo',        name:'Turbo',        icon:'💨', desc:'Forced induction. Big power gains.',  stages:[{name:'Stage 1',price:4500, bonus:'hp',  mult:1.12},{name:'Stage 2',price:9000, bonus:'hp',  mult:1.25},{name:'Stage 3',price:18000,bonus:'hp',  mult:1.40}] },
+  { id:'tires',        name:'Tires',        icon:'⚫', desc:'Increases grip and traction.',        stages:[{name:'Street', price:2000, bonus:'grip',mult:1.10},{name:'Sport', price:4500, bonus:'grip',mult:1.22},{name:'Track',  price:9000, bonus:'grip',mult:1.38}] },
+  { id:'suspension',   name:'Suspension',   icon:'🔩', desc:'Lowers CoG, improves handling.',     stages:[{name:'Sport',  price:2500, bonus:'grip',mult:1.06},{name:'Race',   price:5500, bonus:'grip',mult:1.14},{name:'Pro',    price:11000,bonus:'grip',mult:1.22}] },
+  { id:'brakes',       name:'Brakes',       icon:'🛑', desc:'Shorter stopping distances.',        stages:[{name:'Sport',  price:2000, bonus:'brake',mult:1.20},{name:'Race',  price:5000, bonus:'brake',mult:1.45},{name:'Pro',   price:10000,bonus:'brake',mult:1.75}] },
+  { id:'transmission', name:'Transmission', icon:'⚙️', desc:'Faster shifts, better gear ratios.', stages:[{name:'S.Ratio',price:3000, bonus:'accel',mult:1.08},{name:'C.Ratio',price:6500,bonus:'accel',mult:1.15},{name:'Sequential',price:13000,bonus:'accel',mult:1.25}] },
+  { id:'nos',          name:'Nitrous',      icon:'🔵', desc:'Instant burst of extra speed.',      stages:[{name:'25-Shot',price:1500, bonus:'nitro',mult:1.0},{name:'50-Shot', price:3500, bonus:'nitro',mult:1.5},{name:'100-Shot',price:7000, bonus:'nitro',mult:2.0}] },
+  { id:'aero',         name:'Aero Kit',     icon:'🪁', desc:'Reduces drag, adds stability.',      stages:[{name:'Lip+Wing',price:2500,bonus:'top', mult:1.05},{name:'Full Body',price:5500,bonus:'top', mult:1.10},{name:'Race Aero',price:11000,bonus:'top', mult:1.15}] },
+  { id:'ecu',          name:'ECU Tune',     icon:'💻', desc:'Optimizes fuel map & ignition.',     stages:[{name:'Stage 1',price:2000, bonus:'hp',  mult:1.04},{name:'Stage 2',price:4500, bonus:'hp',  mult:1.08},{name:'Stage 3',price:9000, bonus:'hp',  mult:1.14}] },
+  { id:'exhaust',      name:'Exhaust',      icon:'💥', desc:'Free-flow exhaust. More power.',     stages:[{name:'Cat-Back',price:1500,bonus:'hp',  mult:1.03},{name:'Headers',price:3500, bonus:'hp',  mult:1.07},{name:'Full Race',price:7000,bonus:'hp',  mult:1.12}] },
+];
+
+const PAINT_COLORS = [
+  { name:'Flame Red',     hex:'#dd1111' }, { name:'Blaze Orange',  hex:'#ff6600' },
+  { name:'Solar Yellow',  hex:'#ffdd00' }, { name:'Lime Green',    hex:'#44dd00' },
+  { name:'Neon Green',    hex:'#00ff88' }, { name:'Ice Blue',      hex:'#00ccff' },
+  { name:'Sapphire',      hex:'#0055dd' }, { name:'Midnight Blue', hex:'#001166' },
+  { name:'Deep Purple',   hex:'#7700cc' }, { name:'Hot Pink',      hex:'#ff00aa' },
+  { name:'Pearl White',   hex:'#f0f0f0' }, { name:'Silver',        hex:'#aaaaaa' },
+  { name:'Gunmetal',      hex:'#555566' }, { name:'Matte Black',   hex:'#1a1a1a' },
+  { name:'Gloss Black',   hex:'#111111' }, { name:'Candy Apple',   hex:'#cc0022' },
+  { name:'Gold',          hex:'#cc9900' }, { name:'Bronze',        hex:'#886633' },
+  { name:'Racing Green',  hex:'#005522' }, { name:'Teal',          hex:'#008877' },
+];
+
+const WORLD_CARS = [
+  { name:'Ferrari F430',          region:'Europe',   country:'Italy',   hp:490,  top:315, price:170000 },
+  { name:'Lamborghini Murciélago',region:'Europe',   country:'Italy',   hp:580,  top:330, price:280000 },
+  { name:'Ferrari Enzo',          region:'Europe',   country:'Italy',   hp:660,  top:355, price:1000000 },
+  { name:'Pagani Zonda C12',      region:'Europe',   country:'Italy',   hp:555,  top:345, price:380000 },
+  { name:'Bugatti Veyron',        region:'Europe',   country:'France',  hp:1001, top:407, price:1200000 },
+  { name:'McLaren F1',            region:'Europe',   country:'UK',      hp:618,  top:386, price:970000 },
+  { name:'Koenigsegg CCR',        region:'Europe',   country:'Sweden',  hp:806,  top:387, price:600000 },
+  { name:'BMW M5 E60',            region:'Germany',  country:'Germany', hp:507,  top:250, price:95000 },
+  { name:'Mercedes C63 AMG',      region:'Germany',  country:'Germany', hp:457,  top:270, price:72000 },
+  { name:'Audi R8 V10',           region:'Germany',  country:'Germany', hp:525,  top:316, price:162000 },
+  { name:'Porsche GT3 RS',        region:'Germany',  country:'Germany', hp:415,  top:311, price:120000 },
+  { name:'Mercedes SL65 AMG',     region:'Germany',  country:'Germany', hp:604,  top:250, price:200000 },
+  { name:'Nissan GT-R R34',       region:'Japan',    country:'Japan',   hp:280,  top:300, price:35000 },
+  { name:'Honda NSX Type R',      region:'Japan',    country:'Japan',   hp:290,  top:275, price:65000 },
+  { name:'Mazda RX-7 FD',         region:'Japan',    country:'Japan',   hp:255,  top:255, price:28000 },
+  { name:'Nissan Silvia S15',     region:'Japan',    country:'Japan',   hp:250,  top:250, price:22000 },
+  { name:'Toyota Celica SS-II',   region:'Japan',    country:'Japan',   hp:190,  top:225, price:20000 },
+  { name:'Mitsubishi FTO',        region:'Japan',    country:'Japan',   hp:200,  top:230, price:18000 },
+  { name:'Shelby GT500',          region:'USA',      country:'USA',     hp:500,  top:282, price:54000 },
+  { name:'Dodge Challenger SRT',  region:'USA',      country:'USA',     hp:425,  top:273, price:42000 },
+  { name:'Chevrolet Camaro Z28',  region:'USA',      country:'USA',     hp:350,  top:265, price:36000 },
+  { name:'Ford Shelby GT40',      region:'USA',      country:'USA',     hp:485,  top:330, price:400000 },
+  { name:'Pontiac Firebird',      region:'USA',      country:'USA',     hp:325,  top:255, price:29000 },
+  { name:'Jaguar XKR',            region:'UK',       country:'UK',      hp:400,  top:280, price:88000 },
+  { name:'TVR Sagaris',           region:'UK',       country:'UK',      hp:406,  top:295, price:58000 },
+  { name:'Noble M400',            region:'UK',       country:'UK',      hp:425,  top:290, price:65000 },
+  { name:'Bentley Continental GT',region:'UK',       country:'UK',      hp:560,  top:318, price:180000 },
+  { name:'Rolls-Royce Phantom',   region:'UK',       country:'UK',      hp:453,  top:240, price:380000 },
+  { name:'SSC Ultimate Aero',     region:'Hypercar', country:'USA',     hp:1183, top:412, price:654000 },
+  { name:'Saleen S7 TT',         region:'Hypercar', country:'USA',     hp:750,  top:399, price:550000 },
+  { name:'Mosler MT900',          region:'Hypercar', country:'USA',     hp:435,  top:320, price:200000 },
+  { name:'Ascari A10',            region:'Hypercar', country:'UK',      hp:625,  top:356, price:650000 },
+  { name:'Hyundai Genesis Coupe', region:'Asia',     country:'Korea',   hp:306,  top:250, price:30000 },
+  { name:'Kia Stinger GT',        region:'Asia',     country:'Korea',   hp:365,  top:270, price:45000 },
+  { name:'Subaru BRZ',            region:'Asia',     country:'Japan',   hp:200,  top:226, price:28000 },
+];

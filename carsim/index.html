@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NFS Most Wanted — 3D Web Edition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============================================================
+     LOADING SCREEN
+     ============================================================ -->
+<div id="loading">
+  <div class="load-logo">NFS <span>MOST WANTED</span></div>
+  <div class="load-sub">3D WEB EDITION — FULL GAME</div>
+  <div class="load-bar"><div class="load-fill" id="loadFill"></div></div>
+  <div class="load-msg" id="loadMsg">Initializing 3D Engine...</div>
+</div>
+
+<!-- ============================================================
+     NAV
+     ============================================================ -->
+<nav id="nav" style="display:none">
+  <div class="nav-logo">NFS <span>MW</span></div>
+  <button class="nav-tab active" onclick="showTab('garage')">🏎️ GARAGE</button>
+  <button class="nav-tab"        onclick="showTab('build')">🔧 BUILD</button>
+  <button class="nav-tab"        onclick="showTab('drive')">🏁 DRIVE</button>
+  <button class="nav-tab"        onclick="showTab('blacklist')">👤 BLACKLIST</button>
+  <button class="nav-tab"        onclick="showTab('world')">🌍 WORLD CARS</button>
+  <button class="nav-tab"        onclick="showTab('specs')">📊 SPECS</button>
+  <button class="nav-tab"        onclick="showTab('rapsheet')">📋 RAP SHEET</button>
+  <div class="nav-spacer"></div>
+  <div class="nav-stat">CASH <span id="navCash">$50,000</span></div>
+  <div class="nav-stat">HEAT <span id="navHeat">★0</span></div>
+</nav>
+
+<!-- ============================================================
+     MAIN CONTENT
+     ============================================================ -->
+<div id="main" style="display:none">
+
+  <!-- ---- GARAGE ---- -->
+  <div class="tab active" id="tab-garage">
+    <div style="padding:26px 18px">
+      <div class="section-title">SELECT YOUR <span>MACHINE</span></div>
+      <div class="section-sub">NFS MOST WANTED — FULL 3D ROSTER · 22 CARS</div>
+      <div class="class-filter" id="classFilter"></div>
+      <div class="car-grid" id="carGrid"></div>
+    </div>
+  </div>
+
+  <!-- ---- BUILD ---- -->
+  <div class="tab" id="tab-build">
+    <div style="padding:26px 18px">
+      <div class="section-title">BUILD <span>YOUR CAR</span></div>
+      <div class="section-sub">PERFORMANCE UPGRADES · 10 PARTS × 3 STAGES · 20 PAINT COLORS</div>
+      <div class="build-layout">
+        <!-- Left: 3D preview + color + engine -->
+        <div>
+          <div class="build-3d-wrap" id="build3dWrap">
+            <canvas id="buildCanvas"></canvas>
+            <div class="build-drag-hint">🖱 DRAG TO ROTATE · DOUBLE-CLICK TO AUTO-SPIN</div>
+          </div>
+          <div id="buildCarName" class="build-car-name">— NO CAR SELECTED —</div>
+          <div class="color-section">
+            <h4>PAINT COLOR</h4>
+            <div class="colors" id="colorPicker"></div>
+          </div>
+          <button class="engine-btn" id="engineBtn" onclick="toggleEngine()">▶ START ENGINE</button>
+          <canvas id="engineVis"></canvas>
+        </div>
+        <!-- Right: parts -->
+        <div>
+          <div class="parts-panel">
+            <h3>PARTS CATALOG</h3>
+            <div class="parts-prog"><div class="parts-prog-fill" id="partsProgFill" style="width:0%"></div></div>
+            <div class="parts-meta">
+              <span id="partsCount">0/10 installed</span>
+              <span id="partsSpend">$0 spent</span>
+            </div>
+            <div id="partsList"></div>
+            <div class="build-actions">
+              <button class="btn-primary"   onclick="goToDrive()">🏁 TEST DRIVE</button>
+              <button class="btn-secondary" onclick="resetBuild()">↺ RESET BUILD</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ---- DRIVE ---- -->
+  <div class="tab" id="tab-drive">
+    <div class="drive-layout">
+      <!-- 3D track viewport -->
+      <div class="track-container">
+        <canvas id="driveCanvas"></canvas>
+
+        <!-- HUD overlay -->
+        <div class="hud-overlay">
+          <div class="hud-top">
+            <div class="hud-box">
+              <div class="hud-val big" id="hudSpeed">0</div>
+              <div class="hud-label">KM/H</div>
+            </div>
+            <div class="hud-box">
+              <div class="heat-row" id="heatStars">
+                <span class="star">★</span>
+                <span class="star">★</span>
+                <span class="star">★</span>
+                <span class="star">★</span>
+                <span class="star">★</span>
+              </div>
+              <div class="hud-label">HEAT LEVEL</div>
+            </div>
+            <div class="hud-box">
+              <div class="hud-val" id="hudLap">0:00.00</div>
+              <div class="hud-label">LAP TIME</div>
+            </div>
+          </div>
+          <div class="hud-bottom">
+            <div class="hud-box">
+              <div class="hud-val" id="hudRPM">0.0</div>
+              <div class="hud-label">RPM ×1000</div>
+            </div>
+            <div class="hud-box nitro-hud">
+              <div class="hud-label">NITRO</div>
+              <div class="nitro-track">
+                <div class="nitro-fill-bar" id="nitroBar" style="width:100%"></div>
+              </div>
+            </div>
+            <div class="hud-box">
+              <div class="gear-hud" id="hudGear">N</div>
+              <div class="hud-label">GEAR</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Flash message -->
+        <div class="msg-flash" id="msgFlash"></div>
+
+        <!-- BUSTED overlay -->
+        <div class="busted-overlay" id="bustedOverlay">
+          <div class="busted-text">BUSTED</div>
+        </div>
+
+        <!-- Controls hint -->
+        <div class="keys-hint">
+          <kbd>W</kbd> Accelerate &nbsp; <kbd>S</kbd> Brake<br>
+          <kbd>A</kbd> / <kbd>D</kbd> Steer<br>
+          <kbd>N</kbd> Nitro &nbsp; <kbd>Space</kbd> Handbrake<br>
+          <kbd>H</kbd> Horn
+        </div>
+      </div>
+
+      <!-- Stats panel -->
+      <div class="drive-panel">
+        <div class="drive-car-name" id="driveCarName">SELECT A CAR</div>
+        <div class="speedo-wrap">
+          <canvas id="speedoCanvas" width="200" height="200"></canvas>
+        </div>
+        <div class="drive-stat"><span>Best Lap</span>   <span id="bestLapDisp">--:--</span></div>
+        <div class="drive-stat"><span>Top Speed</span>  <span id="topSpeedDisp">0 km/h</span></div>
+        <div class="drive-stat"><span>Distance</span>   <span id="distDisp">0 m</span></div>
+        <div class="drive-stat"><span>Laps</span>       <span id="lapsDisp">0</span></div>
+        <div class="drive-stat"><span>Heat</span>       <span id="heatDisp">0%</span></div>
+        <div class="drive-stat"><span>Busted</span>     <span id="bustedDisp">0×</span></div>
+        <button class="race-btn" id="raceBtn" onclick="toggleRace()">▶ START RACE</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ---- BLACKLIST ---- -->
+  <div class="tab" id="tab-blacklist">
+    <div style="padding:26px 18px">
+      <div class="section-title">MW <span>BLACKLIST</span></div>
+      <div class="section-sub">DEFEAT ALL 15 RACERS TO REACH RAZOR · EARN BOUNTY + WIN THEIR CAR</div>
+      <div class="bl-grid" id="blGrid"></div>
+    </div>
+  </div>
+
+  <!-- ---- WORLD CARS ---- -->
+  <div class="tab" id="tab-world">
+    <div style="padding:26px 18px">
+      <div class="section-title">WORLD <span>CAR ENCYCLOPEDIA</span></div>
+      <div class="section-sub">35+ REAL CARS ACROSS 7 REGIONS</div>
+      <div class="region-filters" id="regionFilters"></div>
+      <div class="world-grid" id="worldGrid"></div>
+    </div>
+  </div>
+
+  <!-- ---- SPECS ---- -->
+  <div class="tab" id="tab-specs">
+    <div style="padding:26px 18px">
+      <div class="section-title">PERFORMANCE <span>SPECS</span></div>
+      <div class="section-sub">FULL COMPARISON — ALL 22 NFS MW CARS</div>
+      <div class="specs-wrap">
+        <table id="specsTable"></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ---- RAP SHEET ---- -->
+  <div class="tab" id="tab-rapsheet">
+    <div style="padding:26px 18px">
+      <div class="section-title">YOUR <span>RAP SHEET</span></div>
+      <div class="section-sub">CAREER STATISTICS & ACTIVITY LOG</div>
+      <div class="rap-grid" id="rapGrid"></div>
+      <div style="margin-top:24px">
+        <div class="section-title" style="font-size:24px">ACTIVITY <span>LOG</span></div>
+        <div id="actLog" style="margin-top:12px"></div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<!-- ============================================================
+     MODAL
+     ============================================================ -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal-box">
+    <div class="modal-close" onclick="closeModal()">✕</div>
+    <div class="modal-title"   id="modalTitle"></div>
+    <div class="modal-body"    id="modalBody"></div>
+    <div class="modal-actions" id="modalActions"></div>
+  </div>
+</div>
+
+<!-- Notifications -->
+<div id="notif"></div>
+
+<!-- ============================================================
+     SCRIPTS — ORDER MATTERS
+     ============================================================ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/carbuilder.js"></script>
+<script src="js/game.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
